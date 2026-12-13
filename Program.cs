@@ -1,16 +1,41 @@
 ﻿
-Console.Write("Введите температуру: ");
-int temperature = Convert.ToInt32(Console.ReadLine());
+Console.Write("Введите роль (admin, teacher, user): ");
+string role = Console.ReadLine()!.Trim().ToLower();
 
-string result = temperature switch
+Console.Write("Аккаунт подтверждён? (да/нет): ");
+string answer = Console.ReadLine()!.Trim().ToLower();
+
+bool isConfirmed = answer == "да";
+
+string result = role switch
 {
-    < 0 => "Мороз",
-    >= 0 and <= 14 => "Прохладно",
-    >= 15 and <= 24 => "Комфортно",
-    >= 25 and <= 34 => "Жарко",
-    >= 35 => "Очень жарко"
+    "admin" => "Полный доступ",
+
+    "teacher" when !isConfirmed =>
+        "Требуется подтверждение",
+
+    "teacher" => "Доступ преподавателя",
+
+    "user" => "Ограниченный доступ",
+
+    _ => "Доступ запрещён"
 };
+
 Console.WriteLine(result);
 
+
+Console.Write("Введите количество баллов: ");
+int score = Convert.ToInt32(Console.ReadLine());
+
+string result = score switch
+{
+    >= 0 and <= 39 => "Неудовлетворительно",
+    >= 40 and <= 59 => "Удовлетворительно",
+    >= 60 and <= 79 => "Хорошо",
+    >= 80 and <= 100 => "Отлично",
+    _ => "Ошибка"
+};
+
+Console.WriteLine(result);
 
 
